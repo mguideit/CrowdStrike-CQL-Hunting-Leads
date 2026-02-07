@@ -26,11 +26,10 @@ If a non-domain-controller host or non-standard user account (i.e., one without 
 
 ```cql
 #event_simpleName=DCSyncAttempted
-| #repo.cid != REDACTED_CID
-// add your environment's exclusions here
-| UserName != /\$/i // add your environment's exclusions here
-| not in(field="RemoteIP", values=["REDACTED-IP", "REDACTED-IP", "REDACTED-IP", "REDACTED-IP"])
-| not (RemoteIP = "REDACTED-IP" and UserName = "REDACTED-USER")
+// Exclude authorized usernames
+| UserName != /\$|benign/i
+// Exclude DCs and authorized IPs
+| !in(field="RemoteIP", values=["10.0.0.5", "10.0.0.50"])
 | formatTime(format="%m/%d/%Y %H:%M:%S %a", timezone="UTC", as="TimeStamp")
 | test(LocalIP != RemoteIP)
 | table([TimeStamp, ComputerName, LocalIP, SubjectDomainNameEtw, RemoteIP, UserName])

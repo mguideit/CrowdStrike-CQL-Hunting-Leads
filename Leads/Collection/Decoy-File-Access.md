@@ -28,7 +28,6 @@ Attackers performing reconnaissance, staging, or pre-exfiltration scanning often
 ```cql
 defineTable(query={
 #event_simpleName = /FileOpenInfo|RansomwareOpenFile/i
-| #repo.cid != REDACTED_CID
 | format("https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%25s:%25s&investigate=true&_cid=%25s", field=["aid","ContextProcessId","cid"], as="Tree")
 | TargetFileName = /ZZZZZ.+\.doc|XORXOR.+\.doc/i
 | formatTime(format="%Y-%m-%d %H:%M:%S", as="FileAccessTimeStamp", timezone="UTC")

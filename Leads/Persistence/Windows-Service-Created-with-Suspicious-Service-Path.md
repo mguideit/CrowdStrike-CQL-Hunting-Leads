@@ -39,7 +39,6 @@ Allows persistent execution of malicious code as a background service, often wit
 | join(
 query={
 #event_simpleName=CreateService
-| #repo.cid != REDACTED_CID
 | ServiceImagePath = *
 | ServiceImagePath != /\\Windows|\\Program File|\\Programdata\\|\%systemroot\%|System32|SysWOW64|mysql|Packages\\Plugins|bin\\httpd|WinPcap|(sys)$/i // add your environment's exclusions here
 | ServiceDisplayName != /SysmonDrv|nginx/i // add your environment's exclusions here

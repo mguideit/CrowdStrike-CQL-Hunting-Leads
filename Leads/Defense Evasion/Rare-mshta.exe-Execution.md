@@ -27,7 +27,6 @@ Adversaries may use mshta.exe to run malicious scripts or bypass whitelisting. S
 ```cql
 event_platform=Win #event_simpleName=ProcessRollup2
 | FileName=mshta.exe
-| #repo.cid != REDACTED_CID
 | rename(field="ParentProcessId", as="PPID")
 | CommandLine != /\\HP\\|cisco/i // add your environment's exclusions here
 | format("https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%25s:%25s&investigate=true&_cid=%25s", field=["aid","TargetProcessId","cid"], as="Tree")

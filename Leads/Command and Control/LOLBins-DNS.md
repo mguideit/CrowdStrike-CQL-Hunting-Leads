@@ -27,7 +27,6 @@ Adversaries may use commonly available command-line utilities or Living off the 
 ```cql
 defineTable(query={
 #event_simpleName = DnsRequest
-| #repo.cid != REDACTED_CID
 | ContextBaseFileName = /powershell|^(certutil|bitsadmin|mshta|wmic|regsvr32|msiexec|cmd|cscript|wscript|sc|net|ftp|tftp|curl|wget|sftp)\.exe/i
 | DomainName = /\./i
 | DomainName != /microsoft\.com|arpa|10\.|172\.|digicert|azureedge\.net|192\.|ocsp|\.local|aka\.ms|outlook\.com|office365\.com|microsoftonline\.com|bing\.com|sectigo\.com|(azure\.com)$|akamai\.net|live\.com|office\.com|googleapis\.com|msedge\.net|windows\.net|windows\.com|google\.com|globalsign\.com/i // add your environment's exclusions here
@@ -36,7 +35,7 @@ defineTable(query={
 }, include=[ComputerName, DomainName, SLD, Tree, ContextBaseFileName, ContextProcessId], name="DnsRequestT")
 
 | #event_simpleName = ProcessRollup2
-| match(table="DnsRequestT", field=[ComputerName, TargetProcessId], column=[ComputerName, ContextProcessId])
+| match(table="DnsRequestT", field=[ComputerName, TargetProcessId], column=[ComputerName, ContextProcessId], nrows=max)
 // Exclusions
 | ParentBaseFileName != /SenseIR\.exe|Cursor\.exe|code/i
 | GrandParentBaseFileName != Agent.Worker.exe

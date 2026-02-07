@@ -6,7 +6,7 @@
 | Execution | [T1047](https://attack.mitre.org/techniques/T1047/) | Windows Management Instrumentation |
 
 #### Hypothesis
-This query is to detect suspicious remote WMI execution on the destination host
+Adversary may utilize Windows Management Instrumentation (WMI) to execute malicious processes on remote destination hosts to facilitate lateral movement or establish persistence.
 
 #### Platform
 * **CrowdStrike Falcon**
@@ -25,6 +25,13 @@ This query is to detect suspicious remote WMI execution on the destination host
 ## CrowdStrike (CQL)
 
 ```cql
-#event_simpleName=WmiCreateProcess RemoteIP=*  event_platform=Win| #repo.cid != REDACTED_CID| base64Decode("CommandLine", charset="UTF-16LE", as="DecodedString")| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")| format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","TargetProcessId","cid"], as="Tree")| groupBy([TimeStamp, ComputerName, Tree, ParentBaseFileName, ImageFileName, TargetProcessId, CommandLine, RemoteIP], limit=max)| sort(ComputerName, limit=20000)
+#event_simpleName=WmiCreateProcess RemoteIP=*  event_platform=Win
+// add your environment's exclusions here
+| base64Decode("CommandLine", charset="UTF-16LE", as="DecodedString")
+| DecodedString != /benign/i
+| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")
+| format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","TargetProcessId","cid"], as="Tree")
+| groupBy([TimeStamp, ComputerName, Tree, ParentBaseFileName, ImageFileName, TargetProcessId, CommandLine, RemoteIP], limit=max)
+| sort(ComputerName, limit=20000)
 ```
 ---

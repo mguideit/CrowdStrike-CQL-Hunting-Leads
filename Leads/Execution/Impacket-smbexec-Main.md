@@ -34,7 +34,7 @@ Hunting for impacket-smbexec:
 | WritingProcessName = "services.exe"
 | join(query={ #event_simpleName = FileDeleteInfo | rename(field="ContextProcessId", as="WritingProcessId") | FileDeleteTime := @timestamp
 | join(
-query={#event_simpleName = ScriptFileWrittenInfo | #repo.cid != REDACTED_CID | ScriptContent = />/i | ScriptFileWriteTime := @timestamp},
+query={#event_simpleName = ScriptFileWrittenInfo | ScriptContent = />/i | ScriptFileWriteTime := @timestamp},
 field=[FileName],
 include=[ScriptFileWriteTime, #event_simpleName, ScriptContent, TargetFileName, FileFormatString]
 )

@@ -9,9 +9,6 @@
 #### Hypothesis
 This analytic detects creation of Windows Services with binaries in uncommon folders, which may indicate lateral movement, remote code execution, or persistence.
 
-#### Technical Risk
-Allows persistent execution of malicious code as a background service, often with SYSTEM-level privileges.
-
 #### Platform
 * **CrowdStrike Falcon**
 
@@ -19,10 +16,10 @@ Allows persistent execution of malicious code as a background service, often wit
 * **Muhammad Hassoub**
 
 #### References
-* Internal Research
+* 
 
 #### Tags
-`#Hunting` `#Persistence` `#Falcon` `#CQL`
+`#Hunting`
 
 ---
 
@@ -35,10 +32,11 @@ Allows persistent execution of malicious code as a background service, often wit
 | rename(field="CommandLine", as="RespCommandLine")
 | rename(field="ParentBaseFileName", as="RespParentBaseFileName")
 | rename(field="SHA256HashData", as="RespSHA256HashData")
-| format("[https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%25s:%25s&investigate=true&_cid=%25s](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%25s:%25s&investigate=true&_cid=%25s)", field=["aid","RpcClientProcessId","cid"], as="Tree")
+| format("https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%25s:%25s&investigate=true&_cid=%25s", field=["aid","RpcClientProcessId","cid"], as="Tree")
 | join(
 query={
 #event_simpleName=CreateService
+| #repo.cid != REDACTED_CID
 | ServiceImagePath = *
 | ServiceImagePath != /\\Windows|\\Program File|\\Programdata\\|\%systemroot\%|System32|SysWOW64|mysql|Packages\\Plugins|bin\\httpd|WinPcap|(sys)$/i // add your environment's exclusions here
 | ServiceDisplayName != /SysmonDrv|nginx/i // add your environment's exclusions here
@@ -50,3 +48,5 @@ include=[ServiceDisplayName, ServiceImagePath, ServiceStart, RpcClientProcessId]
 | RespParentBaseFileName != /java/i
 | RespCommandLine != /\\oracle\\/i
 | groupBy([ComputerName, UserName, Tree, RespParentBaseFileName, RespFileName, RespCommandLine, ServiceDisplayName, ServiceImagePath, ServiceStart, RpcClientProcessId, RespSHA256HashData], function=count(field=ComputerName, as=ComputerCount))
+```
+---

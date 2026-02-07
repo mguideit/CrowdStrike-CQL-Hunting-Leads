@@ -26,7 +26,6 @@ Adversaries may abuse mshta.exe to connect to external IPs for C2, payload deliv
 
 ```cql
 event_platform=Win #event_simpleName=ProcessRollup2
-| #repo.cid != REDACTED_CID
 | rename(field="TargetProcessId", as="ContextProcessId")
 | rename(field="FileName", as="ContextBaseFileName")
 | select([ComputerName, FileName, ContextProcessId, UserName, CommandLine, ParentBaseFileName, ParentProcessId])

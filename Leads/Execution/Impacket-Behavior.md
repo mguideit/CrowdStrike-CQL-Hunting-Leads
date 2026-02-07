@@ -18,13 +18,19 @@ This query detects potential Impacket activity, specifically focusing on command
 * 
 
 #### Tags
-`#Hunting`
+`#Detection` `#Impacket`
 
 ---
 
 ## CrowdStrike (CQL)
 
 ```cql
-event_platform=Win (#event_simpleName = ProcessRollup2 or #event_simpleName=CommandHistory)| #repo.cid != REDACTED_CID | ParentBaseFileName != /run\.exe|php\.exe|java\.exe|perl\.exe/i| (CommandLine = /.+1\>.+2\>/i or CommandHistory = /.+1\>.+2\>/i)| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")| groupBy([TimeStamp, ComputerName, UserName, GranParentBaseFileName, ParentBaseFileName, FileName, CommandLine, CommandHistory], limit=max)| sort(ComputerName, limit=20000) // add your environment's exclusions here
+event_platform=Win (#event_simpleName = ProcessRollup2 or #event_simpleName=CommandHistory)
+| ParentBaseFileName != /run\.exe|php\.exe|java\.exe|perl\.exe/i // add your environment's exclusions here
+| (CommandLine = /.+1\>.+2\>/i or CommandHistory = /.+1\>.+2\>/i)
+// add your environment's exclusions here
+| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")
+| groupBy([TimeStamp, ComputerName, UserName, GranParentBaseFileName, ParentBaseFileName, FileName, CommandLine, CommandHistory], limit=max)
+| sort(ComputerName, limit=20000)
 ```
 ---

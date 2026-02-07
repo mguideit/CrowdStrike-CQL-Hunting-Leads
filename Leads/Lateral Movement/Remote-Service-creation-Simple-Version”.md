@@ -26,10 +26,8 @@ Adversaries may create or manipulate Windows services remotely to establish pers
 
 ```cql
 event_platform=Win #event_simpleName=CreateService
-| #repo.cid != REDACTED_CID
 | RemoteIP = * RemoteIP != ""
 | rename(field="RemoteIP", as="RemoteIP (Creator)")
-| not in(field="RemoteIP (Creator)", values=["REDACTED-IP", "REDACTED-IP", "REDACTED-IP", "REDACTED-IP", "REDACTED-IP", "REDACTED-IP"])
 // add your environment's exclusions here
 | case {
 ServiceStart=0 | ServiceStartType := "SERVICE_BOOT_START";

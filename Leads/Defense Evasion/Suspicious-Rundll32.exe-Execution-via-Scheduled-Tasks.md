@@ -18,13 +18,20 @@ Adversaries may abuse rundll32.exe to execute malicious DLLs through modified or
 * 
 
 #### Tags
-`#Hunting`
+`#Hunting` `#LOLBins`
 
 ---
 
 ## CrowdStrike (CQL)
 
 ```cql
-event_platform=Win #event_simpleName=/ProcessRollup2|SyntheticProcessRollup2/i| #repo.cid != REDACTED_CID| CommandLine != /sysmain\.dll/i| rename(field="TargetProcessId", as="RpcClientProcessId")| rename(field="SHA256HashData", as="ResponsibleProcessSHA256HashData")| join(query={#event_simpleName = /ScheduledTaskRegistered|ScheduledTaskModified/i TaskExecCommand= /rundll32/i TaskExecArguments != /PcaSvc\.dll|WSClient\.dll\,WSpTLR licensing/i | rename(field="UserName", as="Creator")}, field=[RpcClientProcessId], include=[TaskName, Creator, TaskAuthor, TaskExecCommand, TaskExecArguments])| groupBy([TaskName, TaskAuthor, TaskExecCommand, TaskExecArguments, GrandParentBaseFileName, ParentBaseFileName, FileName, CommandLine], function=[count(ComputerName, distinct=true, as="UniqComputerCount"), collect([ComputerName, Creator, ResponsibleProcessSHA256HashData])], limit=max)| UniqComputerCount < 6| sort(UniqComputerCount, limit=20000)
+event_platform=Win #event_simpleName=/ProcessRollup2|SyntheticProcessRollup2/i
+| CommandLine != /sysmain\.dll/i
+| rename(field="TargetProcessId", as="RpcClientProcessId")
+| rename(field="SHA256HashData", as="ResponsibleProcessSHA256HashData")
+| join(query={#event_simpleName = /ScheduledTaskRegistered|ScheduledTaskModified/i TaskExecCommand= /rundll32/i TaskExecArguments != /PcaSvc\.dll|WSClient\.dll\,WSpTLR licensing/i | rename(field="UserName", as="Creator")}, field=[RpcClientProcessId], include=[TaskName, Creator, TaskAuthor, TaskExecCommand, TaskExecArguments])
+| groupBy([TaskName, TaskAuthor, TaskExecCommand, TaskExecArguments, GrandParentBaseFileName, ParentBaseFileName, FileName, CommandLine], function=[count(ComputerName, distinct=true, as="UniqComputerCount"), collect([ComputerName, Creator, ResponsibleProcessSHA256HashData])], limit=max)
+| UniqComputerCount < 6
+| sort(UniqComputerCount, limit=20000)
 ```
 ---

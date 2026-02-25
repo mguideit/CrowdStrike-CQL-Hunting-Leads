@@ -43,7 +43,7 @@ defineTable(query={
   | ContextBaseFileName = "explorer.exe"
   | rename(field="TargetFileName", as="FileWrittenOverRDP")
   // Exclusions
-  | FileWrittenOverRDP != /Microsoft SQL Server|\\Services\\|\\Lib\\/i // add your environment's exclusions here
+  | FileWrittenOverRDP != /BENIGN/i
   | match(table="UserLogonT", field=[ComputerName, AuthenticationId], column=[ComputerName, AuthenticationId], nrows=max)
 }, include=[#event_simpleName, ComputerName, UserName, LogonDomain, UserIsAdmin, RemoteIP, LogonType, ContextBaseFileName, FileWrittenOverRDP, FileName, SHA256HashData, AuthenticationId], name="WrittenT")
 

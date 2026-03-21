@@ -25,6 +25,10 @@ Adversaries may abusecertutil.exe, a trusted Windows utility, to encode or decod
 ## CrowdStrike (CQL)
 
 ```cql
-event_platform=Win #event_simpleName=/ProcessRollup2|SyntheticProcessRollup2/i FileName = certutil.exe| #repo.cid != REDACTED_CID| CommandLine = /encode|decode/i| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC") | format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","TargetProcessId","cid"], as="Tree")| groupBy([TimeStamp, ComputerName, UserName, Tree, GrandParentBaseFileName, ParentBaseFileName, FileName, CommandLine])
+event_platform=Win #event_simpleName=/ProcessRollup2|SyntheticProcessRollup2/i FileName = certutil.exe
+| CommandLine = /encode|decode/i
+| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")
+| format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","TargetProcessId","cid"], as="Tree")
+| groupBy([TimeStamp, ComputerName, UserName, Tree, GrandParentBaseFileName, ParentBaseFileName, FileName, CommandLine])
 ```
 ---

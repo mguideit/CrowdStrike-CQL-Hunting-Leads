@@ -26,7 +26,6 @@ Adversaries may abusecertutil.exe, a trusted Windows utility, to download malici
 
 ```cql
 event_platform=Win #event_simpleName=/ProcessRollup2|SyntheticProcessRollup2/i FileName = certutil.exe
-| #repo.cid != REDACTED_CID
 | CommandLine = /http/i
 // Exclusions
 // add your environment's exclusions here

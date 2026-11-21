@@ -8,8 +8,8 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | 🎟️ Initial Access | **`3`** | 📡 Discovery | `0` |
 | 🚀 Execution | **`10`** | 🏃 Lateral Movement | **`8`** |
 | ⚓ Persistence | **`9`** | 📦 Collection | **`1`** |
-| 📈 Privilege Escalation | **`5`** | 🚩 Command and Control | **`5`** |
-| 🛡️ Defense Evasion | **`22`** | 📤 Exfiltration | **`1`** |
+| 📈 Privilege Escalation | **`7`** | 🚩 Command and Control | **`7`** |
+| 🛡️ Defense Evasion | **`23`** | 📤 Exfiltration | **`1`** |
 | 🔑 Credential Access | **`4`** | 💥 Impact | `0` |
 
 ---
@@ -52,6 +52,8 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1068](https://attack.mitre.org/techniques/T1068/) | Exploitation for Privilege Escalation | [FalconFlank](Leads/Privilege%20Escalation/FalconFlank.md) |
+| [T1068](https://attack.mitre.org/techniques/T1068/) | Exploitation for Privilege Escalation | [Kernel Driver Loaded from ProgramData](Leads/Defense%20Evasion/Kernel-Driver-Loaded-from-ProgramData.md) |
+| [T1134.001](https://attack.mitre.org/techniques/T1134/001/) | Token Impersonation/Theft | [IIS Worker Process Spawning SYSTEM Child](Leads/Privilege%20Escalation/IIS-Worker-Process-Spawning-SYSTEM-Child.md) |
 | [T1543.003](https://attack.mitre.org/techniques/T1543/003/) | Windows Service | [Windows Service Created with Suspicious Service Path](Leads/Persistence/Windows-Service-Created-with-Suspicious-Service-Path.md) |
 | [T1546.012](https://attack.mitre.org/techniques/T1546/012/) | Image File Execution Options Injection | [IFEO Injection](Leads/Persistence/IFEO-Injection.md) |
 | [T1548](https://attack.mitre.org/techniques/T1548/) | Abuse Elevation Control Mechanism | [FalconFlank](Leads/Privilege%20Escalation/FalconFlank.md) |
@@ -81,6 +83,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1218.011](https://attack.mitre.org/techniques/T1218/011/) | Rundll32 | [Suspicious Rundll32.exe Execution via Scheduled Tasks](Leads/Defense%20Evasion/Suspicious-Rundll32.exe-Execution-via-Scheduled-Tasks.md) |
 | [T1220](https://attack.mitre.org/techniques/T1220/) | XSL Script Processing | [WMIC  Malicious Code Execution via /FORMAT XSL](Leads/Defense%20Evasion/WMIC--Malicious-Code-Execution-via-FORMAT-XSL.md) |
 | [T1548.002](https://attack.mitre.org/techniques/T1548/002/) | Bypass User Account Control | [UAC Bypass Using COM Objects](Leads/Defense%20Evasion/UAC-Bypass-Using-COM-Objects.md) |
+| [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Disable or Modify Tools | [Kernel Driver Loaded from ProgramData](Leads/Defense%20Evasion/Kernel-Driver-Loaded-from-ProgramData.md) |
 | [T1564.002](https://attack.mitre.org/techniques/T1564/002/) | Hidden Users | [Hidden User via SpecialAccounts](Leads/Defense%20Evasion/Hidden-User-via-SpecialAccounts.md) |
 
 ## 🔑 Credential Access
@@ -119,6 +122,8 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1071.004](https://attack.mitre.org/techniques/T1071/004/) | DNS | [ClickFix Attack](Leads/Initial%20Access/ClickFix-Attack.md) |
 | [T1105](https://attack.mitre.org/techniques/T1105/) | Ingress Tool Transfer | [Certutil Downloading](Leads/Command%20and%20Control/Certutil-Downloading.md) |
 | [T1105](https://attack.mitre.org/techniques/T1105/) | Ingress Tool Transfer | [Execution of Tools Delivered via RDP Sessions](Leads/Lateral%20Movement/Execution-of-Tools-Delivered-via-RDP-Sessions.md) |
+| [T1219](https://attack.mitre.org/techniques/T1219/) | Remote Access Tools | [Velociraptor and Tunneling Tools on Servers](Leads/Command%20and%20Control/Velociraptor-and-Tunneling-Tools-on-Servers.md) |
+| [T1572](https://attack.mitre.org/techniques/T1572/) | Protocol Tunneling | [Velociraptor and Tunneling Tools on Servers](Leads/Command%20and%20Control/Velociraptor-and-Tunneling-Tools-on-Servers.md) |
 
 ## 📤 Exfiltration
 | Technique ID | Title | Query / Lead |

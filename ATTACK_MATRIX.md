@@ -5,12 +5,12 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 ## 📊 Coverage Summary
 | Tactic | Count | | Tactic | Count |
 | :--- | :---: | --- | :--- | :---: |
-| 🎟️ Initial Access | **`3`** | 📡 Discovery | `0` |
-| 🚀 Execution | **`10`** | 🏃 Lateral Movement | **`8`** |
-| ⚓ Persistence | **`10`** | 📦 Collection | **`2`** |
+| 🎟️ Initial Access | **`4`** | 📡 Discovery | **`2`** |
+| 🚀 Execution | **`11`** | 🏃 Lateral Movement | **`10`** |
+| ⚓ Persistence | **`13`** | 📦 Collection | **`2`** |
 | 📈 Privilege Escalation | **`7`** | 🚩 Command and Control | **`8`** |
-| 🛡️ Defense Evasion | **`25`** | 📤 Exfiltration | **`1`** |
-| 🔑 Credential Access | **`5`** | 💥 Impact | `0` |
+| 🛡️ Defense Evasion | **`27`** | 📤 Exfiltration | **`1`** |
+| 🔑 Credential Access | **`9`** | 💥 Impact | `0` |
 
 ---
 
@@ -20,6 +20,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1189](https://attack.mitre.org/techniques/T1189/) | Drive-by Compromise | [ClickFix Attack](Leads/Initial%20Access/ClickFix-Attack.md) |
 | [T1195](https://attack.mitre.org/techniques/T1195/) | Compromise Software Dependencies and Development Tools | [Shai-Hulud Nx-Console](Leads/Initial%20Access/Shai-Hulud-Nx-Console.md) |
 | [T1566](https://attack.mitre.org/techniques/T1566/) | Phishing | [FileFix Attack](Leads/Execution/FileFix-Attack.md) |
+| [T1566.002](https://attack.mitre.org/techniques/T1566/002/) | Spearphishing Link | [Executables Disguised As Documents](Leads/Defense%20Evasion/Executables-Disguised-As-Documents.md) |
 
 ## 🚀 Execution
 | Technique ID | Title | Query / Lead |
@@ -34,10 +35,12 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1204.002](https://attack.mitre.org/techniques/T1204/002/) | Malicious File | [NTLM Hash Leak - CVE-2025-24054](Leads/Execution/NTLM-Hash-Leak---CVE-2025-24054.md) |
 | [T1569.002](https://attack.mitre.org/techniques/T1569/002/) | Service Execution | [Remote Service Creation](Leads/Execution/Remote-Service-Creation.md) |
 | [T1569.002](https://attack.mitre.org/techniques/T1569/002/) | Service Execution | [Suspicious Child Processes Spawned by services.exe](Leads/Execution/Suspicious-Child-Processes-Spawned-by-services.exe.md) |
+| [T1569.002](https://attack.mitre.org/techniques/T1569/002/) | Service Execution | [PsExec Look-alike Service Binary](Leads/Lateral%20Movement/PsExec-Look-alike-Service-Binary.md) |
 
 ## ⚓ Persistence
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
+| [T1037.003](https://attack.mitre.org/techniques/T1037/003/) | Network Logon Script | [Logon Script That Downloads a Payload](Leads/Persistence/Logon-Script-That-Downloads-a-Payload.md) |
 | [T1098.002](https://attack.mitre.org/techniques/T1098/002/) | Additional Email Delegate Permissions | [Exchange Mailbox FullAccess Granted via PowerShell](Leads/Persistence/Exchange-Mailbox-FullAccess-Granted-via-PowerShell.md) |
 | [T1098.007](https://attack.mitre.org/techniques/T1098/007/) | Additional Local or Domain Groups | [AD Administrative Group Membership Changes](Leads/Persistence/AD-Administrative-Group-Membership-Changes.md) |
 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Local Account | [Hidden User via Dollar Sign](Leads/Defense%20Evasion/Hidden-User-via-Dollar-Sign.md) |
@@ -48,6 +51,8 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1505.003](https://attack.mitre.org/techniques/T1505/003/) | Web Shell | [Possible ToolShell SharePoint Exploit](Leads/Persistence/Possible-ToolShell-SharePoint-Exploit.md) |
 | [T1543.003](https://attack.mitre.org/techniques/T1543/003/) | Windows Service | [Windows Service Created with Suspicious Service Path](Leads/Persistence/Windows-Service-Created-with-Suspicious-Service-Path.md) |
 | [T1546.012](https://attack.mitre.org/techniques/T1546/012/) | Image File Execution Options Injection | [IFEO Injection](Leads/Persistence/IFEO-Injection.md) |
+| [T1547.001](https://attack.mitre.org/techniques/T1547/001/) | Registry Run Keys / Startup Folder | [Run Key Pointing to a User-writable Folder](Leads/Persistence/Run-Key-Pointing-to-a-User-writable-Folder.md) |
+| [T1547.001](https://attack.mitre.org/techniques/T1547/001/) | Registry Run Keys / Startup Folder | [Rare File Written to a Startup Folder](Leads/Persistence/Rare-File-Written-to-a-Startup-Folder.md) |
 
 ## 📈 Privilege Escalation
 | Technique ID | Title | Query / Lead |
@@ -65,6 +70,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | :--- | :--- | :--- |
 | [T1027](https://attack.mitre.org/techniques/T1027/) | Obfuscated Files or Information | [Obfuscated PowerShell Activity with High Entropy](Leads/Defense%20Evasion/Obfuscated-PowerShell-Activity-with-High-Entropy.md) |
 | [T1036.005](https://attack.mitre.org/techniques/T1036/005/) | Match Legitimate Resource Name or Location | [ProgramData Cyvera Executables Not Started by Cortex XDR](Leads/Defense%20Evasion/ProgramData-Cyvera-Executables-Not-Started-by-Cortex-XDR.md) |
+| [T1036.007](https://attack.mitre.org/techniques/T1036/007/) | Double File Extension | [Executables Disguised As Documents](Leads/Defense%20Evasion/Executables-Disguised-As-Documents.md) |
 | [T1127.001](https://attack.mitre.org/techniques/T1127/001/) | MSBuild | [Rare MsBuild Execution](Leads/Defense%20Evasion/Rare-MsBuild-Execution.md) |
 | [T1127.001](https://attack.mitre.org/techniques/T1127/001/) | MSBuild | [MSBuild Custom Logger DLL Abuse](Leads/Defense%20Evasion/MSBuild-Custom-Logger-DLL-Abuse.md) |
 | [T1140](https://attack.mitre.org/techniques/T1140/) | Deobfuscate/Decode Files or Information | [Certutil BASE64 Encoding/ Decoding](Leads/Defense%20Evasion/Certutil-BASE64-Encoding-Decoding.md) |
@@ -88,18 +94,26 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1548.002](https://attack.mitre.org/techniques/T1548/002/) | Bypass User Account Control | [UAC Bypass Using COM Objects](Leads/Defense%20Evasion/UAC-Bypass-Using-COM-Objects.md) |
 | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Disable or Modify Tools | [Kernel Driver Loaded from ProgramData](Leads/Defense%20Evasion/Kernel-Driver-Loaded-from-ProgramData.md) |
 | [T1564.002](https://attack.mitre.org/techniques/T1564/002/) | Hidden Users | [Hidden User via SpecialAccounts](Leads/Defense%20Evasion/Hidden-User-via-SpecialAccounts.md) |
+| [T1574.002](https://attack.mitre.org/techniques/T1574/002/) | DLL Side-Loading | [Rare Side-loaded DLL Followed by LOLBin Execution](Leads/Defense%20Evasion/Rare-Side-loaded-DLL-Followed-by-LOLBin-Execution.md) |
 
 ## 🔑 Credential Access
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1003](https://attack.mitre.org/techniques/T1003/) | OS Credential Dumping | [Process Memory Dumping via System Utilities](Leads/Credential%20Access/Process-Memory-Dumping-via-System-Utilities.md) |
 | [T1003.001](https://attack.mitre.org/techniques/T1003/001/) | LSASS Memory | [LSASS Memory Dump via Rundll32 comsvcs.dll](Leads/Credential%20Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md) |
+| [T1003.001](https://attack.mitre.org/techniques/T1003/001/) | LSASS Memory | [Credential-dumping Tool Command Lines](Leads/Credential%20Access/Credential-dumping-Tool-Command-Lines.md) |
+| [T1003.002](https://attack.mitre.org/techniques/T1003/002/) | Security Account Manager | [SAM, SYSTEM or SECURITY Hive Saved to Disk](Leads/Credential%20Access/SAM-SYSTEM-or-SECURITY-Hive-Saved-to-Disk.md) |
 | [T1003.006](https://attack.mitre.org/techniques/T1003/006/) | DCSync | [Possible DCSync Attack](Leads/Credential%20Access/Possible-DCSync-Attack.md) |
+| [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | Password Guessing | [SMB Password Guessing from One Source](Leads/Credential%20Access/SMB-Password-Guessing-from-One-Source.md) |
+| [T1110.003](https://attack.mitre.org/techniques/T1110/003/) | Password Spraying | [SMB Password Guessing from One Source](Leads/Credential%20Access/SMB-Password-Guessing-from-One-Source.md) |
 | [T1552.001](https://attack.mitre.org/techniques/T1552/001/) | Credentials In Files | [Suspicious Credential File Search](Leads/Credential%20Access/Suspicious-Credential-File-Search.md) |
 | [T1555](https://attack.mitre.org/techniques/T1555/) | Credentials from Password Stores | [Shai-Hulud Nx-Console](Leads/Initial%20Access/Shai-Hulud-Nx-Console.md) |
 
 ## 📡 Discovery
-*No entries yet.*
+| Technique ID | Title | Query / Lead |
+| :--- | :--- | :--- |
+| [T1033](https://attack.mitre.org/techniques/T1033/) | System Owner/User Discovery | [Burst of Discovery Commands](Leads/Discovery/Burst-of-Discovery-Commands.md) |
+| [T1082](https://attack.mitre.org/techniques/T1082/) | System Information Discovery | [Burst of Discovery Commands](Leads/Discovery/Burst-of-Discovery-Commands.md) |
 
 ## 🏃 Lateral Movement
 | Technique ID | Title | Query / Lead |
@@ -109,9 +123,11 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1021.001](https://attack.mitre.org/techniques/T1021/001/) | Remote Desktop Protocol | [Execution of Tools Delivered via RDP Sessions](Leads/Lateral%20Movement/Execution-of-Tools-Delivered-via-RDP-Sessions.md) |
 | [T1021.001](https://attack.mitre.org/techniques/T1021/001/) | Remote Desktop Protocol | [RDP Baseline Deviation Chained to Post-Logon Execution](Leads/Lateral%20Movement/RDP-Baseline-Deviation-Chained-to-Post-Logon-Execution.md) |
 | [T1021.002](https://attack.mitre.org/techniques/T1021/002/) | SMB/Windows Admin Shares | [PsExec Style](Leads/Lateral%20Movement/PsExec-Style.md) |
+| [T1021.002](https://attack.mitre.org/techniques/T1021/002/) | SMB/Windows Admin Shares | [PsExec Look-alike Service Binary](Leads/Lateral%20Movement/PsExec-Look-alike-Service-Binary.md) |
 | [T1021.006](https://attack.mitre.org/techniques/T1021/006/) | Windows Remote Management | [Lateral Movement via WinRM/Winrs -[Source]](Leads/Lateral%20Movement/Lateral-Movement-via-WinRMWinrs--[Source].md) |
 | [T1021.006](https://attack.mitre.org/techniques/T1021/006/) | Windows Remote Management | [Lateral Movement via WinRM/Winrs [Destination]](Leads/Lateral%20Movement/Lateral-Movement-via-WinRMWinrs-[Destination].md) |
 | [T1021.006](https://attack.mitre.org/techniques/T1021/006/) | Windows Remote Management | [PowerShell via WinRM Connection Received](Leads/Lateral%20Movement/PowerShell-via-WinRM-Connection-Received.md) |
+| [T1570](https://attack.mitre.org/techniques/T1570/) | Lateral Tool Transfer | [Logon Script That Downloads a Payload](Leads/Persistence/Logon-Script-That-Downloads-a-Payload.md) |
 
 ## 📦 Collection
 | Technique ID | Title | Query / Lead |

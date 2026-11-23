@@ -28,7 +28,7 @@ Adversary may leverage the Windows Installer process (msiexec.exe) with the /y (
 
 ```cql
 #event_simpleName = ProcessRollup2 FileName = msiexec.exe
-| #repo.cid != REDACTED_CID
+// add your environment's exclusions here
 | ParentBaseFileName != /msiexec\.exe/i // add your environment's exclusions here
 | CommandLine = /-y |-z |\/y | \/z/i
 | format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","ContextProcessId","cid"], as="Tree")

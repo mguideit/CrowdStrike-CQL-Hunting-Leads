@@ -48,7 +48,7 @@ An adversary who obtained valid credentials via phishing, credential dumping, or
 | ParentBaseFileName = explorer.exe
 // Exclusions
 | FileName != /(OneDrive|OneDrive|RtkAudUService64|SecurityHealthSystray|ms-teams|runonce|RTNotify|msedge)\.exe/i
-| groupBy([#repo.cid, event_platform, LogonTimestamp, ComputerName, UserPrincipal, UserName, LogonType, LogonDomain, LogonServer, RemoteIP, LocalIP, ParentBaseFileName, FileName, CommandLine], limit=max)
+| groupBy([event_platform, LogonTimestamp, ComputerName, UserPrincipal, UserName, LogonType, LogonDomain, LogonServer, RemoteIP, LocalIP, ParentBaseFileName, FileName, CommandLine], limit=max)
 | sort(ComputerName, limit=max)
 
 

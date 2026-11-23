@@ -26,9 +26,9 @@ Adversaries may exploit WMIC’s /FORMAT switch to achieve stealthy code executi
 
 ```cql
 event_platform=Win #event_simpleName = ProcessRollup2 ((FileName = /wmic\.exe/i CommandLine = /\/format\:.+\.xsl/i) or (ParentBaseFileName = /wmic\.exe/i  FileName != /conhost\.exe|werfault\.exe/i))
-| #repo.cid != REDACTED_CID 
+// add your environment's exclusions here
 | CommandLine != /\/format\:list|\/format\:csv/i
-| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC") // add your environment's exclusions here
+| formatTime(format="%m/%d/%Y %H:%M:%S %a", as="TimeStamp", timezone="UTC")
 | format("[Tree](https://falcon.us-2.crowdstrike.com/graphs/process-explorer/tree?id=pid:%s:%s&investigate=true&_cid=%s )", field=["aid","TargetProcessId","cid"], as="Tree") 
 | groupBy([CommandLine], function=[count(ComputerName, distinct=true, as="UniqComputercount"), collect([TimeStamp, ComputerName, UserName, GrandParentBaseFileName, ParentBaseFileName, FileName])], limit=max)
 | UniqComputercount < 5| groupBy([TimeStamp, ComputerName, UserName, Tree, GrandParentBaseFileName, ParentBaseFileName, FileName, CommandLine])

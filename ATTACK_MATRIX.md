@@ -7,10 +7,10 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | :--- | :---: | --- | :--- | :---: |
 | 🎟️ Initial Access | **`3`** | 📡 Discovery | `0` |
 | 🚀 Execution | **`10`** | 🏃 Lateral Movement | **`8`** |
-| ⚓ Persistence | **`9`** | 📦 Collection | **`1`** |
-| 📈 Privilege Escalation | **`7`** | 🚩 Command and Control | **`7`** |
-| 🛡️ Defense Evasion | **`23`** | 📤 Exfiltration | **`1`** |
-| 🔑 Credential Access | **`4`** | 💥 Impact | `0` |
+| ⚓ Persistence | **`10`** | 📦 Collection | **`2`** |
+| 📈 Privilege Escalation | **`7`** | 🚩 Command and Control | **`8`** |
+| 🛡️ Defense Evasion | **`25`** | 📤 Exfiltration | **`1`** |
+| 🔑 Credential Access | **`5`** | 💥 Impact | `0` |
 
 ---
 
@@ -38,6 +38,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 ## ⚓ Persistence
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
+| [T1098.002](https://attack.mitre.org/techniques/T1098/002/) | Additional Email Delegate Permissions | [Exchange Mailbox FullAccess Granted via PowerShell](Leads/Persistence/Exchange-Mailbox-FullAccess-Granted-via-PowerShell.md) |
 | [T1098.007](https://attack.mitre.org/techniques/T1098/007/) | Additional Local or Domain Groups | [AD Administrative Group Membership Changes](Leads/Persistence/AD-Administrative-Group-Membership-Changes.md) |
 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Local Account | [Hidden User via Dollar Sign](Leads/Defense%20Evasion/Hidden-User-via-Dollar-Sign.md) |
 | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Local Account | [Create Local User Accounts Using Net Exe](Leads/Persistence/Create-Local-User-Accounts-Using-Net-Exe.md) |
@@ -63,6 +64,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1027](https://attack.mitre.org/techniques/T1027/) | Obfuscated Files or Information | [Obfuscated PowerShell Activity with High Entropy](Leads/Defense%20Evasion/Obfuscated-PowerShell-Activity-with-High-Entropy.md) |
+| [T1036.005](https://attack.mitre.org/techniques/T1036/005/) | Match Legitimate Resource Name or Location | [ProgramData Cyvera Executables Not Started by Cortex XDR](Leads/Defense%20Evasion/ProgramData-Cyvera-Executables-Not-Started-by-Cortex-XDR.md) |
 | [T1127.001](https://attack.mitre.org/techniques/T1127/001/) | MSBuild | [Rare MsBuild Execution](Leads/Defense%20Evasion/Rare-MsBuild-Execution.md) |
 | [T1127.001](https://attack.mitre.org/techniques/T1127/001/) | MSBuild | [MSBuild Custom Logger DLL Abuse](Leads/Defense%20Evasion/MSBuild-Custom-Logger-DLL-Abuse.md) |
 | [T1140](https://attack.mitre.org/techniques/T1140/) | Deobfuscate/Decode Files or Information | [Certutil BASE64 Encoding/ Decoding](Leads/Defense%20Evasion/Certutil-BASE64-Encoding-Decoding.md) |
@@ -81,6 +83,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | [T1218.010](https://attack.mitre.org/techniques/T1218/010/) | Regsvr32 | [Regsvr32 scrobj.dll Scriptlet Remote Execution](Leads/Defense%20Evasion/Regsvr32-scrobjdll-Scriptlet.md) |
 | [T1218.011](https://attack.mitre.org/techniques/T1218/011/) | Rundll32 | [Rundll32 with Suspicious Process Lineage](Leads/Defense%20Evasion/Rundll32-with-Suspicious-Process-Lineage.md) |
 | [T1218.011](https://attack.mitre.org/techniques/T1218/011/) | Rundll32 | [Suspicious Rundll32.exe Execution via Scheduled Tasks](Leads/Defense%20Evasion/Suspicious-Rundll32.exe-Execution-via-Scheduled-Tasks.md) |
+| [T1218.011](https://attack.mitre.org/techniques/T1218/011/) | Rundll32 | [LSASS Memory Dump via Rundll32 comsvcs.dll](Leads/Credential%20Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md) |
 | [T1220](https://attack.mitre.org/techniques/T1220/) | XSL Script Processing | [WMIC  Malicious Code Execution via /FORMAT XSL](Leads/Defense%20Evasion/WMIC--Malicious-Code-Execution-via-FORMAT-XSL.md) |
 | [T1548.002](https://attack.mitre.org/techniques/T1548/002/) | Bypass User Account Control | [UAC Bypass Using COM Objects](Leads/Defense%20Evasion/UAC-Bypass-Using-COM-Objects.md) |
 | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Disable or Modify Tools | [Kernel Driver Loaded from ProgramData](Leads/Defense%20Evasion/Kernel-Driver-Loaded-from-ProgramData.md) |
@@ -90,6 +93,7 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1003](https://attack.mitre.org/techniques/T1003/) | OS Credential Dumping | [Process Memory Dumping via System Utilities](Leads/Credential%20Access/Process-Memory-Dumping-via-System-Utilities.md) |
+| [T1003.001](https://attack.mitre.org/techniques/T1003/001/) | LSASS Memory | [LSASS Memory Dump via Rundll32 comsvcs.dll](Leads/Credential%20Access/LSASS-Memory-Dump-via-Rundll32-comsvcs.dll.md) |
 | [T1003.006](https://attack.mitre.org/techniques/T1003/006/) | DCSync | [Possible DCSync Attack](Leads/Credential%20Access/Possible-DCSync-Attack.md) |
 | [T1552.001](https://attack.mitre.org/techniques/T1552/001/) | Credentials In Files | [Suspicious Credential File Search](Leads/Credential%20Access/Suspicious-Credential-File-Search.md) |
 | [T1555](https://attack.mitre.org/techniques/T1555/) | Credentials from Password Stores | [Shai-Hulud Nx-Console](Leads/Initial%20Access/Shai-Hulud-Nx-Console.md) |
@@ -113,11 +117,13 @@ This matrix provides a centralized view of all hunting leads. It is automaticall
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1005](https://attack.mitre.org/techniques/T1005/) | Data from Local System | [Decoy File Access](Leads/Collection/Decoy-File-Access.md) |
+| [T1114.002](https://attack.mitre.org/techniques/T1114/002/) | Remote Email Collection | [Exchange Mailbox FullAccess Granted via PowerShell](Leads/Persistence/Exchange-Mailbox-FullAccess-Granted-via-PowerShell.md) |
 
 ## 🚩 Command and Control
 | Technique ID | Title | Query / Lead |
 | :--- | :--- | :--- |
 | [T1071.001](https://attack.mitre.org/techniques/T1071/001/) | Web Protocols | [Suspicious Notepad++ Updater DNS Request](Leads/Command%20and%20Control/Suspicious-Notepad++-Updater-DNS-Request.md) |
+| [T1071.001](https://attack.mitre.org/techniques/T1071/001/) | Web Protocols | [Rare Non-Browser Processes Using QUIC on UDP 443](Leads/Command%20and%20Control/Rare-Non-Browser-Processes-Using-QUIC-on-UDP-443.md) |
 | [T1071.004](https://attack.mitre.org/techniques/T1071/004/) | DNS | [LOLBins DNS](Leads/Command%20and%20Control/LOLBins-DNS.md) |
 | [T1071.004](https://attack.mitre.org/techniques/T1071/004/) | DNS | [ClickFix Attack](Leads/Initial%20Access/ClickFix-Attack.md) |
 | [T1105](https://attack.mitre.org/techniques/T1105/) | Ingress Tool Transfer | [Certutil Downloading](Leads/Command%20and%20Control/Certutil-Downloading.md) |

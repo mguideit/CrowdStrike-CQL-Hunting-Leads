@@ -34,8 +34,7 @@ event_platform=Win #event_simpleName = NetworkConnectIP4 // Get the remote machi
 
 | join(query={event_platform=Win #event_simpleName=CreateService // Filter on service creation events
 | RemoteIP = * RemoteIP != ""  // Make sure this field is not empty (this indicate a remote service creation)
-| not in(field="RemoteIP", values=["REDACTED-IP", "REDACTED-IP", "REDACTED-IP"]) // Exclude benign remote IPs
-// add your environment's exclusions here
+// | not in(field="RemoteIP", values=["x.x.x.x"]) // add your environment's exclusions here
 | rename(field="RemoteIP", as="RemoteCreatorIP")
 | case { // Map the service start type
     ServiceStart=0 | ServiceStartType := "SERVICE_BOOT_START";
